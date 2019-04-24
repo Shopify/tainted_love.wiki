@@ -47,6 +47,7 @@ To implement a validator, create a class that inherits from `TaintedLove::Valida
 
 ```ruby
 class TaintedLove::Validator::SproketsMarshal < Base
+  # The warning will be dismissed if any of the validator returns true
   def remove?(warning)
     calling = warning.stack_trace.lines.first
 
