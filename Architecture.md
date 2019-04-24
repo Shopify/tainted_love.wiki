@@ -5,7 +5,7 @@ Replacers have to replace unsafe functions to report their usage if they conside
 
 For example, web frameworks will usually not taint the string that are coming a web request. But, we can make a replacer that will ensure user input is correctly tainted.
 
-To implement a replacer, create a class that inherits from `TaintedLove::Replacer::Base` inside the `TaintedLove::Replacer` module. Replacers have the naming convention `Replace#{gem_name}` in order not to clash with the actual gem module or class name.
+To implement a replacer, create a class that inherits from `TaintedLove::Replacer::Base`. Replacers have the naming convention `Replace#{gem_name}` in order not to clash with the actual gem module or class name.
 
 ```ruby
 class TaintedLove::Replacer::ReplaceMyGem < TaintedLove::Replacer::Base
@@ -43,7 +43,7 @@ end
 ## Validator
 In some cases, usage of an unsafe function is part of the normal use case of a library. Validators are meant verify each warning to make sure it is useful. It does so by inspecting the backtrace and the context of the warning such as the tainted value.
 
-To implement a validator, create a class that inherits from `TaintedLove::Validator::Base` inside the `TaintedLove::Validator` module. 
+To implement a validator, create a class that inherits from `TaintedLove::Validator::Base`.
 
 ```ruby
 class TaintedLove::Validator::SproketsMarshal < Base
@@ -58,6 +58,6 @@ end
 ```
 
 ## Reporter
-
+Once a warning has been reported and validated, the reporter will store it and/or display it to the user. `TaintedLove::Reporter::Base` will store warnings by their [stack trace hash](https://github.com/Shopify/tainted_love/blob/master/lib/tainted_love/stack_trace.rb#L27). Warnings having the same stack trace hash means they come from the same code paths. The list of uniques inputs triggered by this code path are also stored along with the timestamp of the last time it was encountered. 
 
 
