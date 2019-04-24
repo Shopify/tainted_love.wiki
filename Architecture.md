@@ -41,6 +41,21 @@ end
 ```
 
 ## Validator
+In some cases, usage of an unsafe function is part of the normal use case of a library. Validators are meant verify each warning to make sure it is useful. It does so by inspecting the backtrace and the context of the warning such as the tainted value.
+
+To implement a validator, create a class that inherits from `TaintedLove::Validator::Base` inside the `TaintedLove::Validator` module. 
+
+```ruby
+class TaintedLove::Validator::SproketsMarshal < Base
+  def remove?(warning)
+    calling = warning.stack_trace.lines.first
+
+    if calling[:method] == "unmarshaled_deflated" && calling[:file][/sprockets/]
+      return true
+    end
+  end
+end
+```
 
 ## Reporter
 
