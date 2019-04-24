@@ -10,15 +10,15 @@ To implement a replacer, create a class that inherits from `TaintedLove::Replace
 ```ruby
 class TaintedLove::Replacer::ReplaceMyGem < TaintedLove::Replacer::Base
   # should_replace? should return boolean value to determine if the replacer is
-  # applicable in the current context of the application. In this case, we will check
-  # if the constant `MyGem` is in scope. In general, you want to check if the targeted
-  # library is current loaded.
+  # applicable in the current context of the application. In this case, we 
+  # will check if the constant `MyGem` is in scope. In general, you want to 
+  # check if the targeted library is current loaded.
   def should_replace?
     Object.const_defined?('MyGem')
   end
   
-  # The replace! method will actually do the work of monkey-patching objects related to 
-  # the replacer. 
+  # The replace! method will actually do the work of monkey-patching objects 
+  # related to the replacer. 
   def replace! 
     # Wrap the MyGem#danger method to report a tainted argument
     TaintedLove.proxy_method(MyGem, :danger) do |return_value, *args, &block|
