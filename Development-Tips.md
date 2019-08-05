@@ -30,6 +30,36 @@ TaintedLove.proxy_method(MyClass, :my_method, true) do |return_value, *args, &bl
 end
 ```
 
+### Advanced Instance Method
+
+`TaintedLove::Utils::Proxy` class provides more control over the behavior of the replaced method.
+
+```ruby
+proxy = TaintedLove::Utils::Proxy.new do
+  def before
+    # Invoked before the original method
+    @arguments # call arguments
+    @block     # given block
+    @object    # self
+  end
+
+  # Defining `around` gives the control to skip the call to the original method
+  def around
+    yield # invokes the real method
+    # if the around does not yield, the original method is not called    
+
+    # after yielding, @return_value now has the return value of the original method
+  end
+
+  def after
+    # Invoked after the original method
+    @return_value = "something else" 
+  end
+end
+
+proxy.apply('MyGem', :my_method)
+```
+
 ## Test Case
 When creating a unit test case, make sure to test with and without a tainted input. The base gem uses RSpec while the Ruby on Rails example app uses Minitest.
 
@@ -41,7 +71,7 @@ danger("input")
 danger("input".taint)
 ```
 
-In the example app, there's the `assert_report` helper.
+In the Rails test app, there's the `assert_report` helper.
 ```ruby
 assert_report do
   danger("input")
